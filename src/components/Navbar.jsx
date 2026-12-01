@@ -33,7 +33,7 @@ export default function Navbar() {
 
   const mobileNavItems = [
     { label: 'Cohorts', path: '/cohorts', icon: ShieldCheck },
-    { label: 'Builds', path: '/buildathons', icon: Phone },
+    // { label: 'Builds', path: '/buildathons', icon: Phone },
     { label: 'About', path: '/about', icon: FileText },
     { label: 'Privacy Policy', path: '/privacy', icon: Lock },
     { label: 'Terms & Service', path: '/terms', icon: FileText },
@@ -59,7 +59,7 @@ export default function Navbar() {
               </span>
             </Link>
 
-            <Link
+            {/* <Link
               to="/buildathons"
               className="group hidden sm:inline-flex items-center justify-center gap-1 sm:gap-1.5 rounded-full border border-black/20 px-3.5 sm:px-4 md:px-5 py-2 sm:py-2.5 min-h-[44px] text-[10px] md:text-[11px] font-semibold tracking-[.08em] uppercase text-black transition-colors duration-200 hover:border-black hover:bg-black/5 bg-white whitespace-nowrap"
             >
@@ -67,7 +67,7 @@ export default function Navbar() {
               <span className="text-[10px] font-mono opacity-40 transition-[transform,opacity] duration-200 ease-out group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                 ↗
               </span>
-            </Link>
+            </Link> */}
 
             <Link
               to="/about"

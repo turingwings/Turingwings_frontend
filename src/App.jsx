@@ -11,8 +11,8 @@ import WhyTuringWings from "./components/WhyTuringWings";
 import Footer from "./components/Footer";
 import ContactPage from "./pages/ContactPage";
 import AboutPage from "./pages/AboutPage";
-import BuildathonsPage from "./pages/BuildathonsPage";
-import EventPortalPage from "./pages/EventPortalPage";
+// import BuildathonsPage from "./pages/BuildathonsPage";
+// import EventPortalPage from "./pages/EventPortalPage";
 import PrivacyPolicyPage from "./pages/PrivacyPolicyPage";
 import TermsOfServicePage from "./pages/TermsOfServicePage";
 import CohortsListPage from "./pages/CohortsListPage";
@@ -78,7 +78,7 @@ export default function App() {
         <Route path="/about" element={<AboutPage />} />
         <Route path="/programs" element={<CohortsListPage />} />
         <Route path="/community" element={<HomePage />} />
-        <Route path="/buildathons" element={<BuildathonsPage />} />
+        {/* <Route path="/buildathons" element={<BuildathonsPage />} /> */}
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/privacy" element={<PrivacyPolicyPage />} />
         <Route path="/terms" element={<TermsOfServicePage />} />
@@ -93,7 +93,7 @@ export default function App() {
 
         {/* Standalone Event & BuildVault Routes */}
         <Route path="/buildvault" element={<BuildVaultPage />} />
-        <Route path="/events/:slug" element={<EventPortalPage />} />
+        {/* <Route path="/events/:slug" element={<EventPortalPage />} /> */}
 
         {/* Wildcard 404 Route */}
         <Route path="*" element={<NotFoundPage />} />

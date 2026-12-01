@@ -37,9 +37,9 @@ import youtubeIcon from '../assets/tech_icons/youtube.png'
    ═══════════════════════════════════════════════════════════════════════════ */
 
 const socialLinks = [
-  { label: 'LinkedIn', href: 'https://linkedin.com', icon: linkedinIcon },
-  { label: 'Instagram', href: 'https://instagram.com', icon: instagramIcon },
-  { label: 'YouTube', href: 'https://youtube.com', icon: youtubeIcon },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/company/144508927/', icon: linkedinIcon },
+  { label: 'Instagram', href: 'https://www.instagram.com/turingwings/', icon: instagramIcon },
+  { label: 'YouTube', href: 'https://www.youtube.com/channel/UCyURWChEHfW5nMACFVDtPRw', icon: youtubeIcon },
 ]
 
 /* ═══════════════════════════════════════════════════════════════════════════

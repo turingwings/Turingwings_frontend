@@ -40,13 +40,6 @@ export default function AboutPage() {
     }
   ];
 
-  const team = [
-    { name: "Sahith Akula", role: "Backend & AI Systems" },
-    { name: "Manoj Kumar", role: "Backend & Architecture" },
-    { name: "Pandu Ranga", role: "Frontend & UI Design" },
-    { name: "Ratnakar", role: "Cybersecurity Operations" }
-  ];
-
   return (
     <div
       className="w-full min-h-screen relative bg-[#FAFAFA] text-[#090909] selection:bg-black selection:text-white font-product-sans"
@@ -180,27 +173,6 @@ export default function AboutPage() {
             <p className="text-base sm:text-xl text-[#333] font-medium leading-relaxed max-w-2xl">
               We believe understanding comes from doing. Our experiences are designed around experimentation, real work, feedback, iteration, and shipping.
             </p>
-          </div>
-        </section>
-
-        {/* MOMENT 06 — THE PEOPLE (HUMAN TEAM PRESENTATION) */}
-        <section className="space-y-12 border-b border-black/10 pb-20 sm:pb-28">
-          <div className="border-b border-black/10 pb-6">
-            <span className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-black/40 block mb-2">
-              TEAM
-            </span>
-            <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#090909] uppercase">
-              BUILT BY BUILDERS.
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {team.map((member) => (
-              <div key={member.name} className="border-t border-black/20 pt-5 space-y-2">
-                <h3 className="text-xl font-extrabold text-[#090909]">{member.name}</h3>
-                <p className="text-xs font-mono font-bold text-black/60 uppercase">{member.role}</p>
-              </div>
-            ))}
           </div>
         </section>
 

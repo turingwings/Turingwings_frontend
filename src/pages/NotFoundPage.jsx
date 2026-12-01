@@ -71,12 +71,12 @@ export default function NotFoundPage() {
           <Link to="/" className="button-primary justify-center">
             Return to Homepage <span>↗</span>
           </Link>
-          <Link
+          {/* <Link
             to="/buildathons"
             className="rounded-full border border-black/20 px-6 py-3 text-[11px] font-bold uppercase tracking-[.15em] text-black transition hover:border-black hover:bg-black/5 bg-white text-center"
           >
             Explore Buildathons ⚡
-          </Link>
+          </Link> */}
         </div>
       </main>
 
