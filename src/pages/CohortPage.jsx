@@ -159,8 +159,11 @@ export default function CohortPage() {
   const isRegistrationsOpen = false;
   const isCohortActive = isRegistrationsOpen && (backendCohort.status || 'ACTIVE').toUpperCase() === 'ACTIVE' && !isSoldOut;
   const disabledRegisterLabel = !isRegistrationsOpen ? 'Registrations Opening Soon' : 'Registrations Closed';
-  const currentPrice = backendCohort.currentPricing ? backendCohort.currentPricing.price : backendCohort.price;
-  const currentTierName = backendCohort.currentPricing ? backendCohort.currentPricing.name : 'Standard';
+  const rawPrice = backendCohort.currentPricing ? backendCohort.currentPricing.price : backendCohort.price;
+  const isTestPricing = !isRegistrationsOpen || Number(rawPrice) < 100;
+  const currentPrice = isTestPricing ? 499 : rawPrice;
+  const rawTierName = backendCohort.currentPricing ? backendCohort.currentPricing.name : 'Founding';
+  const currentTierName = isTestPricing ? 'Founding' : rawTierName;
 
   // Combine data — backend business variables are authoritative
   const cohort = {
@@ -341,7 +344,7 @@ export default function CohortPage() {
                 {isSoldOut ? (
                   <span className="text-red-600 font-extrabold">Registration closed · 70/70 Seats Claimed</span>
                 ) : currentTierName.toLowerCase().includes('founding') ? (
-                  <span className="text-[#090909] font-extrabold">Founding access · Only {cohort.seatsRemaining !== undefined ? (cohort.currentPricing ? cohort.currentPricing.seatsRemaining : cohort.seatsRemaining) : 30} founding seats remaining at ₹499</span>
+                  <span className="text-[#090909] font-extrabold">Founding access · Only {isTestPricing ? 30 : (cohort.seatsRemaining !== undefined ? (cohort.currentPricing ? cohort.currentPricing.seatsRemaining : cohort.seatsRemaining) : 30)} founding seats remaining at ₹499</span>
                 ) : (
                   <span className="text-[#090909] font-extrabold">Standard access · Currently selling remaining seats at ₹599 ({cohort.seatsRemaining} left)</span>
                 )}
@@ -868,7 +871,7 @@ export default function CohortPage() {
               {isSoldOut ? (
                 <span className="text-red-600 font-extrabold">Registration closed · 70/70 Seats Claimed</span>
               ) : currentTierName.toLowerCase().includes('founding') ? (
-                <span className="text-[#090909] font-extrabold">Founding access · Only {cohort.seatsRemaining !== undefined ? (cohort.currentPricing ? cohort.currentPricing.seatsRemaining : cohort.seatsRemaining) : 30} founding seats remaining at ₹499</span>
+                <span className="text-[#090909] font-extrabold">Founding access · Only {isTestPricing ? 30 : (cohort.seatsRemaining !== undefined ? (cohort.currentPricing ? cohort.currentPricing.seatsRemaining : cohort.seatsRemaining) : 30)} founding seats remaining at ₹499</span>
               ) : (
                 <span className="text-[#090909] font-extrabold">Standard access · Currently selling remaining seats at ₹599 ({cohort.seatsRemaining} left)</span>
               )}

@@ -83,14 +83,17 @@ function CohortCard({ cohort }) {
       ? `${cohort.tools.slice(0, 3).join(', ')} +${cohort.tools.length - 3} more`
       : cohort.tools ? cohort.tools.join(', ') : '';
 
+  const isRegistrationsOpen = false;
   const totalSeats = Number(cohort.totalSeats || cohort.total_seats || 70);
   const seatsRemaining = cohort.seatsRemaining !== undefined && cohort.seatsRemaining !== null
     ? Number(cohort.seatsRemaining)
     : totalSeats;
   const isSoldOut = cohort.isSoldOut || seatsRemaining <= 0;
   
-  const currentPrice = cohort.currentPricing ? cohort.currentPricing.price : (cohort.price || 499);
-  const currentTierName = cohort.currentPricing ? cohort.currentPricing.name : 'Standard';
+  const rawPrice = cohort.currentPricing ? cohort.currentPricing.price : (cohort.price || 499);
+  const currentPrice = !isRegistrationsOpen || Number(rawPrice) < 100 ? 499 : rawPrice;
+  const rawTierName = cohort.currentPricing ? cohort.currentPricing.name : 'Founding';
+  const currentTierName = !isRegistrationsOpen || Number(rawPrice) < 100 ? 'Founding' : rawTierName;
   const seatsLeftInTier = cohort.currentPricing && cohort.currentPricing.seatsRemaining !== undefined
     ? cohort.currentPricing.seatsRemaining
     : seatsRemaining;
@@ -116,7 +119,7 @@ function CohortCard({ cohort }) {
               animate={{ opacity: isSoldOut ? 1 : [1, 0.25, 1] }}
               transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
             />
-            {isSoldOut ? 'SOLD OUT' : `${currentTierName.toUpperCase()} — ₹${currentPrice}`}
+            {isSoldOut ? 'SOLD OUT' : !isRegistrationsOpen ? 'OPENING SOON' : `${currentTierName.toUpperCase()} — ₹${currentPrice}`}
           </span>
         </div>
 
@@ -152,7 +155,7 @@ function CohortCard({ cohort }) {
                 </dd>
               </div>
 
-              {!isSoldOut && (
+              {isRegistrationsOpen && !isSoldOut && (
                 <div className="flex items-center justify-between py-2.5 border-b border-black/10 font-mono">
                   <dt className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-black/40">
                     Tier Status

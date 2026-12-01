@@ -125,14 +125,17 @@ function CohortVisualStage({ cohort }) {
    SINGLE COHORT CARD (TRIONN Editorial Style)
    ═══════════════════════════════════════════════════════════════════════════ */
 function CohortCard({ cohort }) {
+  const isRegistrationsOpen = false;
   const totalSeats = Number(cohort.totalSeats || cohort.total_seats || 70);
   const seatsRemaining = cohort.seatsRemaining !== undefined && cohort.seatsRemaining !== null
     ? Number(cohort.seatsRemaining)
     : totalSeats;
   const isSoldOut = cohort.isSoldOut || seatsRemaining <= 0;
   
-  const currentPrice = cohort.currentPricing ? cohort.currentPricing.price : (cohort.price || 499);
-  const currentTierName = cohort.currentPricing ? cohort.currentPricing.name : 'Standard';
+  const rawPrice = cohort.currentPricing ? cohort.currentPricing.price : (cohort.price || 499);
+  const currentPrice = !isRegistrationsOpen || Number(rawPrice) < 100 ? 499 : rawPrice;
+  const rawTierName = cohort.currentPricing ? cohort.currentPricing.name : 'Founding';
+  const currentTierName = !isRegistrationsOpen || Number(rawPrice) < 100 ? 'Founding' : rawTierName;
 
   return (
     <div className="cohort-showcase-card">
@@ -142,7 +145,7 @@ function CohortCard({ cohort }) {
         <div className="cohort-footer-info">
           <div className="flex items-center gap-2 mb-1.5 font-mono">
             <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded border ${isSoldOut ? 'bg-black/10 text-black border-black/30' : 'bg-black/5 text-[#090909] border-black/20'}`}>
-              {isSoldOut ? 'SOLD OUT' : `${currentTierName.toUpperCase()} — ₹${currentPrice}`}
+              {isSoldOut ? 'SOLD OUT' : !isRegistrationsOpen ? 'OPENING SOON' : `${currentTierName.toUpperCase()} — ₹${currentPrice}`}
             </span>
             {!isSoldOut && (
               <span className="text-[10px] text-black/60 font-bold">
