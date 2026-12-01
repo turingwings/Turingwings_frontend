@@ -156,7 +156,9 @@ export default function CohortPage() {
 
   const metadata = COHORTS_METADATA[slug];
   const isSoldOut = backendCohort.isSoldOut || (backendCohort.seatsRemaining !== undefined && backendCohort.seatsRemaining <= 0);
-  const isCohortActive = (backendCohort.status || 'ACTIVE').toUpperCase() === 'ACTIVE' && !isSoldOut;
+  const isRegistrationsOpen = false;
+  const isCohortActive = isRegistrationsOpen && (backendCohort.status || 'ACTIVE').toUpperCase() === 'ACTIVE' && !isSoldOut;
+  const disabledRegisterLabel = !isRegistrationsOpen ? 'Registrations Opening Soon' : 'Registrations Closed';
   const currentPrice = backendCohort.currentPricing ? backendCohort.currentPricing.price : backendCohort.price;
   const currentTierName = backendCohort.currentPricing ? backendCohort.currentPricing.name : 'Standard';
 
@@ -224,19 +226,26 @@ export default function CohortPage() {
             </div>
 
             <div className="pt-2 flex flex-col sm:flex-row gap-3">
-              <Link
-                to={isCohortActive ? `/cohorts/register?cohort=${cohort.slug}` : '#'}
-                className="py-3.5 px-8 rounded-2xl font-extrabold text-xs uppercase tracking-wider text-center flex items-center justify-center gap-2 shadow-lg transition-all ${
-                  isCohortActive
-                    ? 'bg-[#090909] text-white hover:bg-black/80'
-                    : 'bg-black/15 text-black/40 cursor-not-allowed'
-                }"
-                onClick={(e) => !isCohortActive && e.preventDefault()}
-              >
-                <Zap className="w-4 h-4 fill-current" />
-                <span>{isCohortActive ? `Register Now • ₹${cohort.price}` : 'Registrations Closed'}</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
+              {isCohortActive ? (
+                <Link
+                  to={`/cohorts/register?cohort=${cohort.slug}`}
+                  className="py-3.5 px-8 rounded-2xl font-extrabold text-xs uppercase tracking-wider text-center flex items-center justify-center gap-2 shadow-lg transition-all bg-[#090909] text-white hover:bg-black/80"
+                >
+                  <Zap className="w-4 h-4 fill-current" />
+                  <span>{`Register Now • ₹${cohort.price}`}</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              ) : (
+                <button
+                  type="button"
+                  disabled
+                  aria-disabled="true"
+                  className="py-3.5 px-8 rounded-2xl font-extrabold text-xs uppercase tracking-wider text-center flex items-center justify-center gap-2 bg-black/15 text-black/40 cursor-not-allowed"
+                >
+                  <Zap className="w-4 h-4 fill-current" />
+                  <span>{disabledRegisterLabel}</span>
+                </button>
+              )}
 
               <Link
                 to="/cohorts"
@@ -340,19 +349,26 @@ export default function CohortPage() {
             </motion.div>
 
             <motion.div variants={item} className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
-              <Link
-                to={isCohortActive ? `/cohorts/register?cohort=${cohort.slug}` : '#'}
-                className={`group py-3.5 px-7 rounded-2xl font-extrabold text-xs uppercase tracking-wider transition-all text-center flex items-center justify-center gap-2 shadow-lg ${
-                  isCohortActive
-                    ? 'bg-[#090909] text-white hover:bg-black/80'
-                    : 'bg-black/15 text-black/40 cursor-not-allowed'
-                }`}
-                onClick={(e) => !isCohortActive && e.preventDefault()}
-              >
-                <Zap className="w-4 h-4 fill-current" />
-                <span>{isCohortActive ? `Join Security Ops • ₹${cohort.price}` : 'Registrations Closed'}</span>
-                <ArrowRight className="w-4 h-4 -translate-x-1 group-hover:translate-x-0 transition-transform" />
-              </Link>
+              {isCohortActive ? (
+                <Link
+                  to={`/cohorts/register?cohort=${cohort.slug}`}
+                  className="group py-3.5 px-7 rounded-2xl font-extrabold text-xs uppercase tracking-wider transition-all text-center flex items-center justify-center gap-2 shadow-lg bg-[#090909] text-white hover:bg-black/80"
+                >
+                  <Zap className="w-4 h-4 fill-current" />
+                  <span>{`Join Security Ops • ₹${cohort.price}`}</span>
+                  <ArrowRight className="w-4 h-4 -translate-x-1 group-hover:translate-x-0 transition-transform" />
+                </Link>
+              ) : (
+                <button
+                  type="button"
+                  disabled
+                  aria-disabled="true"
+                  className="py-3.5 px-7 rounded-2xl font-extrabold text-xs uppercase tracking-wider transition-all text-center flex items-center justify-center gap-2 bg-black/15 text-black/40 cursor-not-allowed"
+                >
+                  <Zap className="w-4 h-4 fill-current" />
+                  <span>{disabledRegisterLabel}</span>
+                </button>
+              )}
               <a
                 href="#security-schedule"
                 className="py-3.5 px-5 rounded-2xl hover:bg-black/5 hover:text-black text-[#090909] font-bold text-xs text-center border border-black/15 hover:border-black/40 transition-all flex items-center justify-center gap-2"
@@ -736,18 +752,24 @@ export default function CohortPage() {
             </div>
 
             <div className="flex justify-center pt-2">
-              <Link
-                to={isCohortActive ? `/cohorts/register?cohort=${cohort.slug}` : '#'}
-                className={`py-3.5 px-8 rounded-2xl font-extrabold text-xs uppercase tracking-wider transition-all flex items-center gap-2 shadow-lg ${
-                  isCohortActive
-                    ? 'bg-[#090909] text-white hover:bg-black/80'
-                    : 'bg-black/15 text-black/40 cursor-not-allowed'
-                }`}
-                onClick={(e) => !isCohortActive && e.preventDefault()}
-              >
-                <span>{isCohortActive ? `Register Now • ₹${cohort.price}` : 'Registrations Closed'}</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
+              {isCohortActive ? (
+                <Link
+                  to={`/cohorts/register?cohort=${cohort.slug}`}
+                  className="py-3.5 px-8 rounded-2xl font-extrabold text-xs uppercase tracking-wider transition-all flex items-center gap-2 shadow-lg bg-[#090909] text-white hover:bg-black/80"
+                >
+                  <span>{`Register Now • ₹${cohort.price}`}</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              ) : (
+                <button
+                  type="button"
+                  disabled
+                  aria-disabled="true"
+                  className="py-3.5 px-8 rounded-2xl font-extrabold text-xs uppercase tracking-wider transition-all flex items-center gap-2 bg-black/15 text-black/40 cursor-not-allowed"
+                >
+                  <span>{disabledRegisterLabel}</span>
+                </button>
+              )}
             </div>
           </motion.div>
 
@@ -854,19 +876,26 @@ export default function CohortPage() {
           </motion.div>
 
           <motion.div variants={item} className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 pt-1">
-            <Link
-              to={isCohortActive ? `/cohorts/register?cohort=${cohort.slug}` : '#'}
-              className={`group py-3 sm:py-3.5 px-5 sm:px-7 rounded-2xl font-extrabold text-[13px] sm:text-xs uppercase tracking-wider transition-all text-center flex items-center justify-center gap-2 shadow-lg ${
-                isCohortActive
-                  ? 'bg-[#090909] text-white hover:bg-black/80'
-                  : 'bg-black/15 text-black/40 cursor-not-allowed'
-              }`}
-              onClick={(e) => !isCohortActive && e.preventDefault()}
-            >
-              <Zap className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-current" />
-              <span>{isCohortActive ? `Register For Cohort • ₹${cohort.price}` : 'Registrations Closed'}</span>
-              <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 -translate-x-1 group-hover:translate-x-0 transition-transform" />
-            </Link>
+            {isCohortActive ? (
+              <Link
+                to={`/cohorts/register?cohort=${cohort.slug}`}
+                className="group py-3 sm:py-3.5 px-5 sm:px-7 rounded-2xl font-extrabold text-[13px] sm:text-xs uppercase tracking-wider transition-all text-center flex items-center justify-center gap-2 shadow-lg bg-[#090909] text-white hover:bg-black/80"
+              >
+                <Zap className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-current" />
+                <span>{`Register For Cohort • ₹${cohort.price}`}</span>
+                <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 -translate-x-1 group-hover:translate-x-0 transition-transform" />
+              </Link>
+            ) : (
+              <button
+                type="button"
+                disabled
+                aria-disabled="true"
+                className="py-3 sm:py-3.5 px-5 sm:px-7 rounded-2xl font-extrabold text-[13px] sm:text-xs uppercase tracking-wider transition-all text-center flex items-center justify-center gap-2 bg-black/15 text-black/40 cursor-not-allowed"
+              >
+                <Zap className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-current" />
+                <span>{disabledRegisterLabel}</span>
+              </button>
+            )}
             <a
               href="#curriculum-schedule"
               className="py-3 sm:py-3.5 px-4 sm:px-5 rounded-2xl hover:bg-black/5 hover:text-black text-[#090909] font-bold text-[13px] sm:text-xs text-center border border-black/15 hover:border-black/40 transition-all flex items-center justify-center gap-2"
@@ -1117,18 +1146,24 @@ export default function CohortPage() {
           </div>
 
           <div className="flex justify-center">
-            <Link
-              to={isCohortActive ? `/cohorts/register?cohort=${cohort.slug}` : '#'}
-              className={`py-3.5 px-7 sm:px-8 rounded-2xl font-extrabold text-[13px] sm:text-xs uppercase tracking-wider transition-all flex items-center gap-2 shadow-lg ${
-                isCohortActive
-                  ? 'bg-[#090909] text-white hover:bg-black/80'
-                  : 'bg-black/15 text-black/40 cursor-not-allowed'
-              }`}
-              onClick={(e) => !isCohortActive && e.preventDefault()}
-            >
-              <span>{isCohortActive ? `Register Now • ₹${cohort.price}` : 'Registrations Closed'}</span>
-              <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-            </Link>
+            {isCohortActive ? (
+              <Link
+                to={`/cohorts/register?cohort=${cohort.slug}`}
+                className="py-3.5 px-7 sm:px-8 rounded-2xl font-extrabold text-[13px] sm:text-xs uppercase tracking-wider transition-all flex items-center gap-2 shadow-lg bg-[#090909] text-white hover:bg-black/80"
+              >
+                <span>{`Register Now • ₹${cohort.price}`}</span>
+                <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+              </Link>
+            ) : (
+              <button
+                type="button"
+                disabled
+                aria-disabled="true"
+                className="py-3.5 px-7 sm:px-8 rounded-2xl font-extrabold text-[13px] sm:text-xs uppercase tracking-wider transition-all flex items-center gap-2 bg-black/15 text-black/40 cursor-not-allowed"
+              >
+                <span>{disabledRegisterLabel}</span>
+              </button>
+            )}
           </div>
         </motion.div>
 

@@ -210,14 +210,14 @@ function CohortCard({ cohort }) {
                 </div>
               </div>
             ) : (
-              <Link to={cohort.registerPath} className="flex-1">
-                <motion.div
-                  whileTap={{ scale: 0.97 }}
-                  className="w-full py-3.5 px-5 text-[#0A0A0A] font-bold text-xs text-center border border-black/20 hover:bg-[#090909] hover:border-[#090909] hover:text-white transition-colors flex items-center justify-center min-h-[44px] touch-action-manipulation"
-                >
-                  Register · ₹{Number(currentPrice).toLocaleString('en-IN')}
-                </motion.div>
-              </Link>
+              <button
+                type="button"
+                disabled
+                aria-disabled="true"
+                className="flex-1 w-full py-3.5 px-4 text-black/40 font-bold text-xs text-center border border-black/15 bg-black/5 cursor-not-allowed flex items-center justify-center min-h-[44px]"
+              >
+                Registrations Opening Soon
+              </button>
             )}
           </div>
         </div>
